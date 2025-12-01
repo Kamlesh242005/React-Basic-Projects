@@ -1,0 +1,102 @@
+/* body{
+  background-image:url(assets/background.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  align-items: center;
+}
+.clock-container{
+  backdrop-filter: blur(5px);
+  width: 100vw;
+  padding: 10px 20px;
+
+}
+
+.clock{
+  color: white;
+  font-size: 6rem;
+  font-weight:bold;
+  font-family: monospace;
+  text-align: center;
+  text-shadow: 3px 3px 5px hsla(0, 0%, 0%, 0.75);
+
+} */
+
+
+/* 1. Body: Kept your background settings, added margin reset */
+body {
+  background-image: url(assets/background.jpg);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0; /* Removes default browser margins */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* 2. Container: Upgraded to "Glassmorphism" Card */
+.clock-container {
+  /* The Glass Effect */
+  background: rgba(255, 255, 255, 0.1); /* Very transparent white */
+  backdrop-filter: blur(15px);           /* Stronger blur for the frosted look */
+  -webkit-backdrop-filter: blur(15px);   /* Safari support */
+  
+  /* Border & Shape */
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Subtle edge highlight */
+  border-radius: 20px;                   /* Smooth rounded corners */
+  padding: 30px 50px;                    /* More breathing room */
+  
+  /* Sizing & Position */
+  width: auto;                           /* Adjusts to fit content (removes 100vw stretch) */
+  min-width: 300px;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2); /* Soft shadow for depth */
+  
+  /* Interaction */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Optional: Subtle lift effect on hover */
+.clock-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 3. Clock Text: Refined Typography */
+.clock {
+  color: #ffffff;
+  font-size: 6rem;
+  font-weight: 700;
+  
+  /* Better Font Stack: Tries to use modern coding fonts if available */
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  
+  text-align: center;
+  letter-spacing: 4px; /* Spacing makes numbers look cleaner */
+  
+  /* Improved Shadow: A soft glow instead of a harsh black shadow */
+  text-shadow: 0 0 20px rgba(0, 0, 0, 0.5), 
+               0 0 40px rgba(0, 0, 0, 0.1);
+               
+  user-select: none; /* Prevents user from accidentally highlighting the text */
+}
+
+/* Mobile Adjustment */
+@media (max-width: 600px) {
+  .clock {
+    font-size: 3.5rem; /* Smaller font on phones */
+  }
+  .clock-container {
+    padding: 20px;
+    width: 90%; /* Responsive width */
+  }
+}

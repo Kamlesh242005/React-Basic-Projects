@@ -1,0 +1,175 @@
+/* 1. Global Variables */
+:root {
+  --primary-color: #6c5ce7;      /* Modern Indigo */
+  --primary-hover: #5649c0;
+  --delete-color: #ff7675;       /* Soft Red */
+  --delete-hover: #d63031;
+  --secondary-bg: #dfe6e9;       /* Light Grey */
+  --text-main: #2d3436;
+  --bg-gradient: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%);
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --shadow-sm: 0 2px 5px rgba(0, 0, 0, 0.05);
+  --radius: 12px;
+}
+
+/* Body styling to center the app */
+body {
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2. Main Container - Glassmorphism Card Style */
+.to-do-list {
+  background-color: var(--card-bg);
+  backdrop-filter: blur(10px);
+  width: 500px; /* Fixed width since responsiveness is removed */
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 3. Header Styling */
+.to-do-list h1 {
+  font-size: 2.5rem;
+  color: var(--text-main);
+  text-align: center;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+/* 4. Input Section */
+.to-do-list > div {
+  display: flex;
+  gap: 10px;
+}
+
+.to-do-list input[type="text"] {
+  flex: 1; 
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  background-color: #f1f2f6;
+  border-radius: var(--radius);
+  transition: all 0.3s ease;
+  color: var(--text-main);
+}
+
+.to-do-list input[type="text"]:focus {
+  outline: none;
+  background-color: #fff;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+/* Add Task Button */
+.to-do-list > div > button {
+  padding: 12px 24px;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.to-do-list > div > button:hover {
+  background-color: var(--primary-hover);
+}
+
+.to-do-list > div > button:active {
+  transform: scale(0.95);
+}
+
+/* 5. List Styling */
+.to-do-list ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* 6. List Item Styling */
+.to-do-list li {
+  background: white;
+  padding: 15px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid #eee;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: slideIn 0.3s ease-out forwards;
+}
+
+.to-do-list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* Task Text */
+.to-do-list .text {
+  flex: 1;
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-right: 1rem;
+  word-break: break-word;
+}
+
+/* 7. Action Buttons Inside List */
+.to-do-list li button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-left: 5px;
+  transition: opacity 0.2s;
+}
+
+/* Specific Button Styles */
+.delete-button {
+  background-color: var(--delete-color);
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: var(--delete-hover);
+}
+
+.moveup-button, 
+.movedown-button {
+  background-color: var(--secondary-bg);
+  color: var(--text-main);
+}
+
+.moveup-button:hover, 
+.movedown-button:hover {
+  background-color: #b2bec3;
+}
+
+/* 8. Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

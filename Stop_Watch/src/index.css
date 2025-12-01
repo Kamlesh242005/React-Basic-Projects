@@ -1,0 +1,116 @@
+/* Optional: Body styling to center the stopwatch on screen */
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1e1e1e; /* Dark background for contrast */
+  font-family: 'Inter', sans-serif;
+}
+
+/* 1. Main Container */
+.stopwatch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  
+  background-color: #2d3436;
+  border: 1px solid #4b4b4b;
+  border-radius: 24px;
+  padding: 40px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); 
+  
+  /* UPDATED: Changed fixed width to min-width so it can grow if needed */
+  width: auto;
+  min-width: 350px; 
+  
+  transition: transform 0.3s ease;
+}
+
+.stopwatch:hover {
+  transform: translateY(-5px);
+}
+
+/* 2. The Time Display */
+.display {
+  font-family: 'Fira Code', 'Roboto Mono', monospace; 
+  font-size: 3.5rem; /* UPDATED: Slightly smaller to fit better */
+  font-weight: 700;
+  color: #ffffff;
+  
+  /* CRITICAL FIX: This forces text to stay on one line */
+  white-space: nowrap;
+  
+  /* Keeps numbers same width so they don't jitter */
+  font-variant-numeric: tabular-nums; 
+  
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.2); 
+  margin-bottom: 2rem;
+  padding: 10px 20px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  
+  /* UPDATED: Ensures the background fits the text */
+  width: 100%;
+  text-align: center;
+}
+
+/* 3. Controls Container */
+.controls {
+  display: flex;
+  justify-content: center; /* Center the buttons */
+  width: 100%;
+  gap: 15px; /* Increased gap slightly */
+}
+
+/* 4. Shared Button Styles */
+.controls button {
+  /* UPDATED: Removed flex: 1 to prevent buttons from getting too wide if the clock is wide */
+  padding: 14px 24px; 
+  min-width: 80px; /* Ensures buttons aren't too small */
+  
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  color: white;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.controls button:active {
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* 5. Specific Colors (Same as before) */
+.start-button {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+  box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+}
+.start-button:hover {
+  background: linear-gradient(135deg, #4cd137, #44bd32);
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
+}
+
+.stop-button {
+  background: linear-gradient(135deg, #e74c3c, #c0392b);
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+}
+.stop-button:hover {
+  background: linear-gradient(135deg, #ff7675, #d63031);
+  box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+}
+
+.reset-button {
+  background: linear-gradient(135deg, #3498db, #2980b9);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+}
+.reset-button:hover {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.5);
+}
